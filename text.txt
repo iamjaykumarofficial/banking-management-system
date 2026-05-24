@@ -1,0 +1,166 @@
+banking-management-system/
+│
+├── client/                         # Frontend React App
+│
+│   ├── public/
+│   │
+│   └── src/
+│       ├── api/
+│       │   └── axios.js
+│       │
+│       ├── app/
+│       │   └── store.js
+│       │
+│       ├── assets/
+│       │
+│       ├── components/
+│       │   ├── common/
+│       │   │   ├── Navbar.jsx
+│       │   │   ├── Sidebar.jsx
+│       │   │   ├── Footer.jsx
+│       │   │   ├── Loader.jsx
+│       │   │   └── Modal.jsx
+│       │   │
+│       │   ├── auth/
+│       │   │   ├── LoginForm.jsx
+│       │   │   ├── RegisterForm.jsx
+│       │   │   └── ForgotPassword.jsx
+│       │   │
+│       │   ├── dashboard/
+│       │   │   ├── AdminDashboard.jsx
+│       │   │   ├── UserDashboard.jsx
+│       │   │   └── StatisticsCard.jsx
+│       │   │
+│       │   ├── accounts/
+│       │   │   ├── AccountCard.jsx
+│       │   │   ├── CreateAccount.jsx
+│       │   │   └── AccountList.jsx
+│       │   │
+│       │   ├── transactions/
+│       │   │   ├── TransferMoney.jsx
+│       │   │   ├── Deposit.jsx
+│       │   │   ├── Withdraw.jsx
+│       │   │   └── TransactionHistory.jsx
+│       │   │
+│       │   ├── loans/
+│       │   │   ├── ApplyLoan.jsx
+│       │   │   ├── LoanStatus.jsx
+│       │   │   └── EMIcalculator.jsx
+│       │   │
+│       │   └── cards/
+│       │       ├── DebitCard.jsx
+│       │       └── CreditCard.jsx
+│       │
+│       ├── pages/
+│       │   ├── Home.jsx
+│       │   ├── Login.jsx
+│       │   ├── Register.jsx
+│       │   ├── Dashboard.jsx
+│       │   ├── Accounts.jsx
+│       │   ├── Transactions.jsx
+│       │   ├── Loans.jsx
+│       │   ├── Profile.jsx
+│       │   └── NotFound.jsx
+│       │
+│       ├── routes/
+│       │   ├── AppRoutes.jsx
+│       │   ├── ProtectedRoute.jsx
+│       │   └── AdminRoute.jsx
+│       │
+│       ├── redux/
+│       │   ├── slices/
+│       │   │   ├── authSlice.js
+│       │   │   ├── accountSlice.js
+│       │   │   ├── transactionSlice.js
+│       │   │   └── loanSlice.js
+│       │   │
+│       │   └── thunk/
+│       │
+│       ├── services/
+│       │   ├── authService.js
+│       │   ├── accountService.js
+│       │   ├── transactionService.js
+│       │   └── loanService.js
+│       │
+│       ├── utils/
+│       │   ├── validators.js
+│       │   ├── constants.js
+│       │   └── helpers.js
+│       │
+│       ├── hooks/
+│       │
+│       ├── styles/
+│       │
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── server/                         # Backend Express App
+│
+│   ├── config/
+│   │   ├── db.js
+│   │   └── jwt.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── userController.js
+│   │   ├── accountController.js
+│   │   ├── transactionController.js
+│   │   ├── loanController.js
+│   │   └── adminController.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorMiddleware.js
+│   │   └── roleMiddleware.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Account.js
+│   │   ├── Transaction.js
+│   │   ├── Loan.js
+│   │   └── Card.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── userRoutes.js
+│   │   ├── accountRoutes.js
+│   │   ├── transactionRoutes.js
+│   │   ├── loanRoutes.js
+│   │   └── adminRoutes.js
+│   │
+│   ├── services/
+│   │   ├── paymentService.js
+│   │   ├── emailService.js
+│   │   └── smsService.js
+│   │
+│   ├── utils/
+│   │   ├── generateToken.js
+│   │   ├── accountNumberGenerator.js
+│   │   └── logger.js
+│   │
+│   ├── validations/
+│   │   ├── authValidation.js
+│   │   ├── accountValidation.js
+│   │   └── loanValidation.js
+│   │
+│   ├── uploads/
+│   │
+│   ├── .env
+│   ├── app.js
+│   ├── server.js
+│   └── package.json
+│
+├── database/
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── procedures.sql
+│
+├── docs/
+│   ├── API-documentation.md
+│   ├── ER-diagram.png
+│   └── setup-guide.md
+│
+├── docker/
+│
+├── README.md
+└── package.json apne esme jitne bhi file batai hain un sabka code mujhe chahiye hain and docker main use nahi kr rha hun to usme ese add mat kijiye please
