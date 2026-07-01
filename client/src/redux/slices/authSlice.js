@@ -1,84 +1,64 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from '../../api/axios';
 
-// Helper to set token
-const setToken = (token) => {
-  if (token) localStorage.setItem('token', token);
-  else localStorage.removeItem('token');
-};
+const savedUser  = JSON.parse(localStorage.getItem('novabanc_user') || 'null');
+const savedToken = localStorage.getItem('novabanc_token') || null;
 
-// Thunks
-export const login = createAsyncThunk('auth/login', async ({ email, password }, { rejectWithValue }) => {
+export const loginUser = createAsyncThunk('auth/login', async (credentials, { rejectWithValue }) => {
   try {
-    const { data } = await axios.post('/auth/login', { email, password });
-    setToken(data.token);
+    const { data } = await axios.post('/auth/login', credentials);
+    localStorage.setItem('novabanc_token', data.token);
+    localStorage.setItem('novabanc_user',  JSON.stringify(data.user));
     return data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Login failed');
+    return rejectWithValue(err.message || 'Login failed');
   }
 });
 
-export const register = createAsyncThunk('auth/register', async (userData, { rejectWithValue }) => {
+export const registerUser = createAsyncThunk('auth/register', async (userData, { rejectWithValue }) => {
   try {
     const { data } = await axios.post('/auth/register', userData);
+    localStorage.setItem('novabanc_token', data.token);
+    localStorage.setItem('novabanc_user',  JSON.stringify(data.user));
     return data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Registration failed');
-  }
-});
-
-export const fetchAllUsers = createAsyncThunk('auth/fetchAllUsers', async (_, { rejectWithValue }) => {
-  try {
-    const { data } = await axios.get('/admin/users');
-    return data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message);
-  }
-});
-
-export const updateProfile = createAsyncThunk('auth/updateProfile', async (updateData, { rejectWithValue }) => {
-  try {
-    const { data } = await axios.put('/users/profile', updateData);
-    return data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message);
+    return rejectWithValue(err.message || 'Registration failed');
   }
 });
 
 const authSlice = createSlice({
   name: 'auth',
-  initialState: {
-    userInfo: localStorage.getItem('token') ? { token: localStorage.getItem('token') } : null,
-    loading: false,
-    error: null,
-    users: [],
-  },
+  initialState: { user: savedUser, token: savedToken, loading: false, error: null },
   reducers: {
-    logout: (state) => {
-      localStorage.removeItem('token');
-      state.userInfo = null;
+    logout(state) {
+      state.user  = null;
+      state.token = null;
+      localStorage.removeItem('novabanc_token');
+      localStorage.removeItem('novabanc_user');
     },
+    clearError(state) { state.error = null; },
   },
   extraReducers: (builder) => {
+    const pending  = (state)        => { state.loading = true;  state.error = null; };
+    const rejected = (state, action)=> { state.loading = false; state.error = action.payload; };
+
     builder
-      .addCase(login.fulfilled, (state, action) => {
-        state.userInfo = action.payload;
-        state.error = null;
+      .addCase(loginUser.pending,    pending)
+      .addCase(loginUser.rejected,   rejected)
+      .addCase(loginUser.fulfilled,  (state, { payload }) => {
+        state.loading = false;
+        state.user    = payload.user;
+        state.token   = payload.token;
       })
-      .addCase(login.rejected, (state, action) => {
-        state.error = action.payload;
-      })
-      .addCase(register.fulfilled, (state) => {
-        state.error = null;
-      })
-      .addCase(fetchAllUsers.fulfilled, (state, action) => {
-        state.users = action.payload;
-      })
-      .addCase(updateProfile.fulfilled, (state, action) => {
-        state.userInfo = { ...state.userInfo, ...action.payload };
+      .addCase(registerUser.pending,    pending)
+      .addCase(registerUser.rejected,   rejected)
+      .addCase(registerUser.fulfilled,  (state, { payload }) => {
+        state.loading = false;
+        state.user    = payload.user;
+        state.token   = payload.token;
       });
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, clearError } = authSlice.actions;
 export default authSlice.reducer;

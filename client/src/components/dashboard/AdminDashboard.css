@@ -1,0 +1,20 @@
+.admin-dash { display: flex; flex-direction: column; gap: 24px; }
+.admin-tabs { display: flex; gap: 4px; background: white; padding: 5px; border-radius: 12px; border: 1px solid var(--border); width: fit-content; }
+.atab-btn { display: flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 8px; border: none; background: none; font-size: 0.875rem; font-weight: 600; color: var(--gray-500); cursor: pointer; transition: var(--transition); }
+.atab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(26,86,219,0.3); }
+.atab-btn:hover:not(.active) { background: var(--gray-100); color: var(--dark); }
+.atab-badge { background: var(--accent); color: white; font-size: 0.65rem; font-weight: 800; padding: 1px 7px; border-radius: 99px; }
+.loan-approval-list { display: flex; flex-direction: column; gap: 16px; }
+.loan-approval-card { background: var(--gray-50); border-radius: 12px; border: 1px solid var(--border); padding: 18px; }
+.loan-approval-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.loa-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-mid), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.82rem; flex-shrink: 0; text-transform: uppercase; }
+.loa-name  { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+.loa-email { font-size: 0.77rem; color: var(--gray-400); }
+.loa-amount { margin-left: auto; font-size: 1.2rem; font-weight: 800; color: var(--dark); }
+.loa-details { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 12px; }
+.loa-detail-item {}
+.loa-dl { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400); margin-bottom: 2px; }
+.loa-dv { display: block; font-size: 0.875rem; font-weight: 600; color: var(--dark); }
+.loa-purpose { font-size: 0.8rem; color: var(--gray-500); font-style: italic; margin-bottom: 12px; }
+.loa-actions { display: flex; gap: 10px; }
+@media (max-width: 768px) { .loa-details { grid-template-columns: repeat(2,1fr); } .loa-actions { flex-wrap: wrap; } }

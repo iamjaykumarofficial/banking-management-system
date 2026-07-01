@@ -1,7 +1,5 @@
-export const validateEmail = (email) => {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-};
-
-export const validateAmount = (amount) => {
-  return amount > 0 && !isNaN(amount);
-};
+export const isValidEmail  = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+export const isValidPhone  = (v) => /^\d{10}$/.test(v);
+export const isValidAmount = (v) => !isNaN(v) && Number(v) > 0;
+export const isValidPAN    = (v) => /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v);
+export const isStrongPass  = (v) => v.length >= 8 && /[A-Z]/.test(v) && /[0-9]/.test(v);

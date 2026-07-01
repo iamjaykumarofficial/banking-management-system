@@ -1,8 +1,2 @@
-import 'react';
 import RegisterForm from '../components/auth/RegisterForm';
-
-const Register = () => {
-  return <RegisterForm />;
-};
-
-export default Register;
+export default function Register() { return <RegisterForm />; }

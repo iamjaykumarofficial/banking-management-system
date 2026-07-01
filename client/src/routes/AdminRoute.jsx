@@ -1,10 +1,9 @@
-import 'react';
 import { Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
-const AdminRoute = ({ children }) => {
-  const { userInfo } = useSelector((state) => state.auth);
-  return userInfo && userInfo.role === 'admin' ? children : <Navigate to="/dashboard" />;
-};
-
-export default AdminRoute;
+export default function AdminRoute({ children }) {
+  const { user, token } = useSelector(s => s.auth);
+  if (!user || !token)       return <Navigate to="/login"     replace />;
+  if (user.role !== 'admin') return <Navigate to="/dashboard" replace />;
+  return children;
+}

@@ -1,20 +1,30 @@
-import 'react';
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
+import './Modal.css';
 
-const Modal = ({ show, onClose, title, children }) => {
-  if (!show) return null;
+const Modal = ({ isOpen, onClose, title, children, size = 'md', footer }) => {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
   return (
-    <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-      <div className="modal-dialog">
-        <div className="modal-content">
-          <div className="modal-header">
-            <h5 className="modal-title">{title}</h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
-          </div>
-          <div className="modal-body">{children}</div>
-          <div className="modal-footer">
-            <button className="btn btn-secondary" onClick={onClose}>Close</button>
-          </div>
+    <div className="modal-overlay" onClick={onClose}>
+      <div className={`modal-box modal-${size}`} onClick={e => e.stopPropagation()}>
+        <div className="modal-header">
+          <h3 className="modal-title">{title}</h3>
+          <button className="modal-close-btn" onClick={onClose} aria-label="Close">
+            <X size={17} />
+          </button>
         </div>
+        <div className="modal-body">{children}</div>
+        {footer && <div className="modal-footer">{footer}</div>}
       </div>
     </div>
   );

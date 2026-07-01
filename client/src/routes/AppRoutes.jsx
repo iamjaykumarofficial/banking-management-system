@@ -1,38 +1,34 @@
-import 'react';
-import { Routes, Route } from 'react-router-dom';
-import Navbar from '../components/common/Navbar';
-import Footer from '../components/common/Footer';
-import Home from '../pages/Home';
-import Login from '../pages/Login';
-import Register from '../pages/Register';
-import Dashboard from '../pages/Dashboard';
-import Accounts from '../pages/Accounts';
-import Transactions from '../pages/Transactions';
-import Loans from '../pages/Loans';
-import Profile from '../pages/Profile';
-import NotFound from '../pages/NotFound';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import {
+  Home, Login, Register, Dashboard,
+  Accounts, Transactions, Loans, Cards, Profile, NotFound, GiftVoucher
+} from '../pages/index';
+import ForgotPassword from '../components/auth/ForgotPassword';
 import ProtectedRoute from './ProtectedRoute';
+import AdminRoute from './AdminRoute';
 
-const AppRoutes = () => {
+export default function AppRoutes() {
+  const { user } = useSelector(s => s.auth);
   return (
-    <>
-      <Navbar />
-      <div className="container mt-4 min-vh-100">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/accounts" element={<ProtectedRoute><Accounts /></ProtectedRoute>} />
-          <Route path="/transactions" element={<ProtectedRoute><Transactions /></ProtectedRoute>} />
-          <Route path="/loans" element={<ProtectedRoute><Loans /></ProtectedRoute>} />
-          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </div>
-      <Footer />
-    </>
-  );
-};
+    <Routes>
+      <Route path="/"               element={<Home />} />
+      <Route path="/login"          element={user ? <Navigate to="/dashboard" /> : <Login />} />
+      <Route path="/register"       element={user ? <Navigate to="/dashboard" /> : <Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
-export default AppRoutes;
+      <Route path="/dashboard"    element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/accounts"     element={<ProtectedRoute><Accounts /></ProtectedRoute>} />
+      <Route path="/transactions" element={<ProtectedRoute><Transactions /></ProtectedRoute>} />
+      <Route path="/loans"        element={<ProtectedRoute><Loans /></ProtectedRoute>} />
+      <Route path="/cards"        element={<ProtectedRoute><Cards /></ProtectedRoute>} />
+      <Route path="/profile"      element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+
+      {/* Admin Panel route — uses AdminRoute guard (checks role === 'admin') */}
+      <Route path="/admin" element={<ProtectedRoute><AdminRoute><Dashboard /></AdminRoute></ProtectedRoute>} />
+
+      <Route path="*" element={<NotFound />} />
+      <Route path="/vouchers" element={<ProtectedRoute><GiftVoucher /></ProtectedRoute>} />
+    </Routes>
+  );
+}

@@ -1,30 +1,41 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from '../../api/axios';
 
-export const fetchMyLoans = createAsyncThunk('loans/fetchMyLoans', async () => {
-  const { data } = await axios.get('/loans/my');
-  return data;
+export const fetchLoans = createAsyncThunk('loan/fetchAll', async (_, { rejectWithValue }) => {
+  try {
+    const { data } = await axios.get('/loans');
+    return data.loans || [];    // 👈 null safety
+  } catch (err) { 
+    return rejectWithValue(err.response?.data?.message || err.message); 
+  }
 });
 
-export const applyLoan = createAsyncThunk('loans/apply', async (loanData) => {
-  const { data } = await axios.post('/loans', loanData);
-  return data;
+export const applyLoan = createAsyncThunk('loan/apply', async (payload, { rejectWithValue }) => {
+  try {
+    const { data } = await axios.post('/loans/apply', payload);
+    return data.loan;
+  } catch (err) { return rejectWithValue(err.message); }
 });
 
 const loanSlice = createSlice({
-  name: 'loans',
-  initialState: { loans: [], loading: false },
+  name: 'loan',
+  initialState: { loans: [], loading: false, error: null },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchMyLoans.fulfilled, (state, action) => {
-        state.loans = action.payload;
-        state.loading = false;
+      .addCase(fetchLoans.pending,   (s)    => { s.loading = true; })
+      .addCase(fetchLoans.fulfilled, (s, a) => { 
+        s.loading = false; 
+        s.loans = a.payload || [];    // 👈 null safety
       })
-      .addCase(fetchMyLoans.pending, (state) => { state.loading = true; })
-      .addCase(applyLoan.fulfilled, (state, action) => {
-        state.loans.push(action.payload);
-      });
+      .addCase(fetchLoans.rejected,  (s, a) => { 
+        s.loading = false; 
+        s.error = a.payload;
+        s.loans = s.loans || [];      // 👈 previous data रखें, null नहीं करें
+      })
+      .addCase(applyLoan.pending,    (s)    => { s.loading = true; })
+      .addCase(applyLoan.fulfilled,  (s, a) => { s.loading = false; s.loans.unshift(a.payload); })
+      .addCase(applyLoan.rejected,   (s, a) => { s.loading = false; s.error = a.payload; });
   },
 });
 

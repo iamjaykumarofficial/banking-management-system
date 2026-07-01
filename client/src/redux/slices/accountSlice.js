@@ -1,46 +1,32 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from '../../api/axios';
 
-export const fetchMyAccounts = createAsyncThunk('accounts/fetchMyAccounts', async () => {
-  const { data } = await axios.get('/accounts/my');
-  return data;
+export const fetchAccounts = createAsyncThunk('account/fetchAll', async (_, { rejectWithValue }) => {
+  try {
+    const { data } = await axios.get('/accounts');
+    return data.accounts;
+  } catch (err) { return rejectWithValue(err.message); }
 });
 
-export const createAccount = createAsyncThunk('accounts/createAccount', async ({ type }) => {
-  const { data } = await axios.post('/accounts', { type });
-  return data;
-});
-
-export const fetchDebitCard = createAsyncThunk('accounts/fetchDebitCard', async () => {
-  const { data } = await axios.get('/cards/debit');
-  return data;
-});
-
-export const fetchCreditCard = createAsyncThunk('accounts/fetchCreditCard', async () => {
-  const { data } = await axios.get('/cards/credit');
-  return data;
+export const createAccount = createAsyncThunk('account/create', async (payload, { rejectWithValue }) => {
+  try {
+    const { data } = await axios.post('/accounts', payload);
+    return data.account;
+  } catch (err) { return rejectWithValue(err.message); }
 });
 
 const accountSlice = createSlice({
-  name: 'accounts',
-  initialState: { accounts: [], loading: false, debitCard: null, creditCard: null },
+  name: 'account',
+  initialState: { accounts: [], loading: false, error: null },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchMyAccounts.fulfilled, (state, action) => {
-        state.accounts = action.payload;
-        state.loading = false;
-      })
-      .addCase(fetchMyAccounts.pending, (state) => { state.loading = true; })
-      .addCase(createAccount.fulfilled, (state, action) => {
-        state.accounts.push(action.payload);
-      })
-      .addCase(fetchDebitCard.fulfilled, (state, action) => {
-        state.debitCard = action.payload;
-      })
-      .addCase(fetchCreditCard.fulfilled, (state, action) => {
-        state.creditCard = action.payload;
-      });
+      .addCase(fetchAccounts.pending,   (s)    => { s.loading = true; })
+      .addCase(fetchAccounts.fulfilled, (s, a) => { s.loading = false; s.accounts = a.payload; })
+      .addCase(fetchAccounts.rejected,  (s, a) => { s.loading = false; s.error = a.payload; })
+      .addCase(createAccount.pending,   (s)    => { s.loading = true; })
+      .addCase(createAccount.fulfilled, (s, a) => { s.loading = false; s.accounts.push(a.payload); })
+      .addCase(createAccount.rejected,  (s, a) => { s.loading = false; s.error = a.payload; });
   },
 });
 

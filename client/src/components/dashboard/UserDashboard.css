@@ -1,0 +1,19 @@
+.user-dash { display: flex; flex-direction: column; gap: 24px; }
+.dash-mid-grid { display: grid; grid-template-columns: 1fr 360px; gap: 20px; }
+.account-list { display: flex; flex-direction: column; gap: 2px; }
+.account-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.account-row:last-child { border-bottom: none; }
+.account-row-icon {
+  width: 42px; height: 42px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+  background: var(--primary-light);
+}
+.account-row-info { flex: 1; }
+.acc-type { font-size: 0.78rem; font-weight: 700; color: var(--dark); letter-spacing: 0.04em; }
+.acc-num  { font-size: 0.73rem; color: var(--gray-400); margin-top: 1px; }
+.acc-bal  { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+@media (max-width: 1024px) { .dash-mid-grid { grid-template-columns: 1fr; } }
