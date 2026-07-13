@@ -9,3 +9,12 @@ export { default as Transactions } from './Transactions';
 export { default as Accounts } from './Accounts';
 export { default as Cards } from './Cards';   // 👈 नया add किया
 export { default as GiftVoucher } from './GiftVoucher';  // 👈 नया add किया
+
+
+/* ============================================================
+   NEXABANK — THEME SYSTEM
+   Light = clean professional
+   Dark  = futuristic deep-space
+   ============================================================ */
+
+/* ── LIGHT THEME (default) ─────────────────────────────────── */
