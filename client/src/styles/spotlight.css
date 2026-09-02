@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Cursor-follow spotlight glow
+   Add className="glow-hover" to ANY element (card, button, nav item, table
+   row, footer icon, auth card...) to get a soft blue light that follows the
+   mouse while hovering. Works in both themes. Requires useSpotlight() to be
+   called once at the app root (see utils/useSpotlight.js) — that hook is
+   what updates the --mx / --my position as the cursor moves.
+   ========================================================================== */
+
+.glow-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.glow-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.22),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme='light'] .glow-hover::before {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(26, 86, 219, 0.14),
+    transparent 70%
+  );
+}
+.glow-hover:hover::before { opacity: 1; }
+.glow-hover > * { position: relative; z-index: 1; }
+
+/* Lights up the border ring instead of / in addition to the fill —
+   nicer on outlined cards, inputs on focus, and buttons that already
+   have a solid background. */
+.glow-border { position: relative; }
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    var(--primary),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.glow-border:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-hover::before, .glow-border::after { transition: none; }
+}
+
+/* Touch devices have no hover — don't leave a stuck glow */
+@media (hover: none) {
+  .glow-hover::before, .glow-border::after { display: none; }
+}

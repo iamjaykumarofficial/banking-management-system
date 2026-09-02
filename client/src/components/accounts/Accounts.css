@@ -1,12 +1,292 @@
+/* ═══════════════════════════════════════════
+   NEXABANK — PREMIUM CARD DESIGN
+   ═══════════════════════════════════════════ */
+
 .account-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  padding: 0.5rem 0 1.5rem;
+  width: 100%;
+  justify-content: flex-start;
 }
 
-.account-card {
-  background: white;
-  border: 1px solid var(--slate-200);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
+.account-list:has(.bank-card:only-child) {
+  justify-content: center;
+}
+
+/* ── CARD BASE ──────────────────────────────── */
+.bank-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  flex: 0 0 auto;
+  aspect-ratio: 1.586 / 1;
+  border-radius: 20px;
+  padding: 1.35rem 1.5rem 1.25rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow:
+    0 4px 6px -1px rgba(0,0,0,0.15),
+    0 12px 28px -4px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(255,255,255,0.06) inset;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+  will-change: transform;
+}
+
+.bank-card.hovered {
+  transform: translateY(-10px) scale(1.018);
+  box-shadow:
+    0 8px 10px -2px rgba(0,0,0,0.2),
+    0 24px 48px -6px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(255,255,255,0.1) inset,
+    0 0 40px var(--shimmer);
+}
+
+/* ── HOLOGRAPHIC SHIMMER ────────────────────── */
+.card-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,0.22) 0%,
+    rgba(255,255,255,0.06) 20%,
+    transparent 40%,
+    rgba(255,255,255,0.04) 60%,
+    rgba(255,255,255,0.12) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.bank-card.hovered .card-shimmer {
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,0.28) 0%,
+    rgba(255,255,255,0.08) 25%,
+    var(--shimmer) 45%,
+    rgba(255,255,255,0.06) 65%,
+    rgba(255,255,255,0.18) 85%,
+    transparent 100%
+  );
+}
+
+/* ── RADIAL GLOW ────────────────────────────── */
+.card-glow {
+  position: absolute;
+  top: -40%;
+  left: -20%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── TOP ROW ────────────────────────────────── */
+.bank-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.bank-card-bank {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 3px;
+  opacity: 0.95;
+  font-family: 'Sora', 'Inter', sans-serif;
+}
+
+.bank-card-type {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  opacity: 0.6;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ── NFC ICON ───────────────────────────────── */
+.nfc-icon {
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+.bank-card.hovered .nfc-icon {
+  color: var(--accent);
+}
+
+/* ── CHIP ───────────────────────────────────── */
+.bank-card-chip {
+  width: 42px;
+  height: 32px;
+  background: linear-gradient(145deg, #f5e27a 0%, #d4a017 40%, #a87818 70%, #d4a017 100%);
+  border-radius: 6px;
+  position: relative;
+  box-shadow:
+    0 2px 5px rgba(0,0,0,0.4),
+    inset 0 1px 1px rgba(255,255,255,0.6),
+    inset 0 -1px 1px rgba(0,0,0,0.2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  width: 100%;
+  height: 100%;
+}
+
+.chip-lines span {
+  display: block;
+  background: rgba(0,0,0,0.18);
+  border-radius: 1px;
+}
+
+/* ── ACCOUNT NUMBER ─────────────────────────── */
+.bank-card-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  padding: 0.2rem 0;
+}
+
+.card-num-text {
+  font-family: 'SF Mono', 'Roboto Mono', 'Courier New', monospace;
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  opacity: 0.95;
+}
+
+.card-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.card-icon-btn:hover {
+  background: rgba(255,255,255,0.22);
+  color: white;
+  transform: scale(1.08);
+  border-color: rgba(255,255,255,0.35);
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+.bank-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 2;
+  gap: 8px;
+}
+
+.bank-card-label {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  opacity: 0.55;
+  margin: 0 0 3px;
+  font-weight: 600;
+}
+
+.bank-card-holder {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  opacity: 0.92;
+  text-transform: uppercase;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bank-card-balance {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  letter-spacing: 0.2px;
+}
+
+.bank-card-ifsc {
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Roboto Mono', monospace;
+  letter-spacing: 1px;
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* ── CARD NETWORK LOGO (Mastercard style) ───── */
+.card-network {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.card-network-c1,
+.card-network-c2 {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+
+.card-network-c1 {
+  background: #ff5f00;
+  position: relative;
+  z-index: 1;
+}
+
+.card-network-c2 {
+  background: #eb001b;
+  margin-left: -12px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 480px) {
+  .account-list { justify-content: center !important; }
+  .bank-card { max-width: 100%; }
+  .card-num-text { font-size: 1rem; letter-spacing: 2.5px; }
+  .bank-card-balance { font-size: 1.1rem; }
+  .bank-card-holder { max-width: 90px; }
 }

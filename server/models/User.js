@@ -20,7 +20,7 @@ const User = sequelize.define('User', {
   email: {
     type: DataTypes.STRING(100),
     allowNull: false,
-    unique: true,
+    // ❌ unique: true yahan se hataya — model-level indexes mein define kiya
     validate: { isEmail: true },
   },
   password: {
@@ -35,10 +35,10 @@ const User = sequelize.define('User', {
     type: DataTypes.DATEONLY,
     allowNull: true,
   },
-  street: { type: DataTypes.STRING(150), allowNull: true },
-  city:   { type: DataTypes.STRING(80),  allowNull: true },
-  state:  { type: DataTypes.STRING(80),  allowNull: true },
-  pincode:{ type: DataTypes.STRING(10),  allowNull: true },
+  street:  { type: DataTypes.STRING(150), allowNull: true },
+  city:    { type: DataTypes.STRING(80),  allowNull: true },
+  state:   { type: DataTypes.STRING(80),  allowNull: true },
+  pincode: { type: DataTypes.STRING(10),  allowNull: true },
   role: {
     type: DataTypes.ENUM('user', 'admin'),
     defaultValue: 'user',
@@ -64,6 +64,12 @@ const User = sequelize.define('User', {
 }, {
   tableName: 'users',
   timestamps: true,
+
+  // ✅ Named index — Sequelize checks by name, won't duplicate
+  indexes: [
+    { unique: true, fields: ['email'], name: 'users_email_unique' }
+  ],
+
   hooks: {
     beforeCreate: async (user) => {
       if (user.password) {

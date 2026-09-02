@@ -26,7 +26,7 @@ const connectDB = async () => {
     console.log('✅ MySQL Connected Successfully');
 
     // ✅ Use 'alter: true' – safe, does not drop tables
-    await sequelize.sync({ alter: true });
+    await sequelize.sync({ force: false });
     console.log('✅ All Models Synced with MySQL');
   } catch (error) {
     console.error('❌ MySQL Connection Error:', error.message);

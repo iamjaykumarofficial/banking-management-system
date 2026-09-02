@@ -1,22 +1,25 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
-const ThemeContext = createContext();
+const ThemeCtx = createContext({ theme: 'light', toggle: () => {} });
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('nexabank-theme') || 'light');
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('nxb-theme') || 'light';
+  });
 
+  // Jab bhi theme change ho, <html> pe data-theme set karo
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('nexabank-theme', theme);
+    localStorage.setItem('nxb-theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
+  const toggle = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeCtx.Provider value={{ theme, toggle }}>
       {children}
-    </ThemeContext.Provider>
+    </ThemeCtx.Provider>
   );
 }
 
-export const useTheme = () => useContext(ThemeContext);
+export const useTheme = () => useContext(ThemeCtx);
